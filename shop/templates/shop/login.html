@@ -1,0 +1,33 @@
+{% extends 'shop/layout_login.html' %}
+
+{% load static %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="center">
+    <img src="{% static 'shop/logo.png' %}" alt="Logo" class="img">
+</div>
+
+<h1 class="title">Login</h1>
+
+<form method="post" class="form">
+    {% csrf_token %}
+
+    <div class="center">
+        {{ form.as_p }}
+    </div>
+
+    <div class="center">
+        <button type="submit" class="button">Log in</button>
+    </div>
+
+</form>
+
+<div class="center">
+    <a href="{% url 'shop:register' %}" >to Register</a>
+</div>
+
+
+{% endblock %}

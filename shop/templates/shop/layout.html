@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}E-Shop{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'shop/style.css' %}">
+</head>
+
+<body>
+
+<div class="bar">
+    <a href="{% url 'shop:index' %}">Products</a>
+    <a href="{% url 'shop:basket' %}">Basket</a>
+    <a href="{% url 'shop:order' %}">Order</a>
+
+    {% if user.is_authenticated %}
+        <span>Hi, {{ user.username }}</span>
+        <a href="{% url 'shop:logout' %}">Logout</a>
+    {% else %}
+        <a href="{% url 'shop:login' %}">Login</a>
+        <a href="{% url 'shop:register' %}">Register</a>
+    {% endif %}
+</div>
+
+
+<div>
+{% for message in messages %}
+<p>{{ message }}</p>
+{% endfor %}
+</div>
+
+<div>
+{% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

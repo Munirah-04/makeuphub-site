@@ -1,0 +1,63 @@
+{% extends 'shop/layout.html' %}
+{% block title %}Basket{% endblock %}
+{% block content %}
+
+<h1 class="title">Your Basket</h1>
+
+<table class="table">
+<thead>
+<tr>
+    <th>Product</th>
+    <th>Qty</th>
+    <th>Price</th>
+    <th>Subtotal</th>
+    <th></th>
+</tr>
+</thead>
+
+<tbody>
+{% for it in items %}
+<tr>
+<td>{{ it.product.name }}</td>
+
+<td>
+<form method="post" class="forminline">
+    {% csrf_token %}
+    {{ it.form.product_id }}
+    {{ it.form.quantity }}
+    <button type="submit" class="buttonsmall">Update</button>
+</form>
+</td>
+
+<td>{{ it.product.price }}</td>
+<td>{{ it.subtotal }}</td>
+
+<td>
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="product_id" value="{{ it.product.id }}">
+    <input type="hidden" name="quantity" value="0">
+    <button type="submit" class="button2">Remove</button>
+</form>
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="5" class="center">Your basket is empty.</td></tr>
+{% endfor %}
+</tbody>
+
+<tfoot>
+<tr>
+    <th colspan="3" class="center">Total:</th>
+    <th>{{ total }}</th>
+    <th></th>
+</tr>
+</tfoot>
+</table>
+<br><br>
+<div class="center">
+    <a href="{% url 'shop:index' %}" class="button">Continue Shopping</a>
+    <a href="{% url 'shop:order' %}" class="button1">Place Order</a>
+</div>
+
+{% endblock %}

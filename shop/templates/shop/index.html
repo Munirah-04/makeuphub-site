@@ -1,0 +1,42 @@
+{% extends 'shop/layout.html' %}
+{% load static %}
+
+{% block title %}All Products{% endblock %}
+
+{% block content %}
+
+<h1 class="title">All Products</h1>
+
+<table class="table">
+<thead>
+<tr>
+    <th>Name</th>
+    <th>Image</th>
+    <th>Price</th>
+    <th></th>
+</tr>
+</thead>
+
+<tbody>
+{% for p in products %}
+<tr>
+    <td>{{ p.name }}</td>
+   <td>
+    {% if p.image_url %}
+        <img src="{% static p.image_url %}" alt="{{ p.name }}" class="imgsmall">
+    {% endif %}
+</td>
+
+    <td>{{ p.price }}</td>
+    <td>
+        <a href="{% url 'shop:product' p.id %}" >View</a>
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="4" class="center">No products yet.</td></tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+{% endblock %}

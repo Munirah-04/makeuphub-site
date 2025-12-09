@@ -1,0 +1,39 @@
+{% extends 'shop/layout.html' %}
+{% block title %}Order{% endblock %}
+{% block content %}
+
+<h1 class="title">Order Summary</h1>
+
+<table class="table">
+<thead>
+<tr>
+    <th>Product</th>
+    <th>Qty</th>
+    <th>Subtotal</th>
+</tr>
+</thead>
+
+<tbody>
+{% for it in items %}
+<tr>
+    <td>{{ it.product.name }}</td>
+    <td>{{ it.quantity }}</td>
+    <td>{{ it.subtotal }}</td>
+</tr>
+{% endfor %}
+</tbody>
+
+<tfoot>
+<tr>
+    <th colspan="2" class="center">Total:</th>
+    <th>{{ total }}</th>
+</tr>
+</tfoot>
+</table>
+<br><br>
+<form method="post" class="form">
+    {% csrf_token %}
+    <button type="submit" class="button">Confirm Order</button>
+</form>
+
+{% endblock %}

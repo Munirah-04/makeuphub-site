@@ -1,0 +1,96 @@
+.bar {
+    background-color: #333;
+    padding: 10px;
+}
+
+.bar a {
+    color: white;
+    margin-right: 10px;
+}
+
+.bar span {
+    color: white;
+    margin-right: 10px;
+}
+
+
+.title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+.center {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+.form {
+    width: 200px;
+    margin: 0 auto;
+}
+
+.forminline {
+    display: flex;
+    gap: 5px;
+}
+
+
+.img {
+    width: 250px;
+   
+}
+
+.imgsmall {
+    height: 60px;
+}
+
+.imgbox {
+    width: 250px;
+    height: 250px;
+    background-color: lightgray;
+    text-align: center;
+    line-height: 250px;
+}
+
+
+.button {
+    background-color:rgb(175, 107, 118);
+    color: white;
+    padding: 10px;
+     width: 70%;
+   
+}
+
+.buttonsmall {
+    background-color:rgb(175, 107, 118);
+    color: white;
+    padding: 6px;
+}
+
+.button1 {
+    background-color: gray;
+    color: white;
+    padding: 10px;
+    width: 100%;
+}
+
+.button2 {
+    background-color: rgb(143, 39, 39);
+    color: white;
+    padding: 10px;
+}
+
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
