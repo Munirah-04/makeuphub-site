@@ -25,7 +25,7 @@ class Order(models.Model):
 
     @property
     def total(self):
-        # مجموع العناصر بالحساب المخزّن وقت الشراء
+        
         return sum(item.subtotal for item in self.items.all())
 
 
